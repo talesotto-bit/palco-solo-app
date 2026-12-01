@@ -47,5 +47,6 @@ export const useUnlocks = create<UnlockState>()(
 export const LEGACY_CODES: Record<string, Feature> = {
   'pedidos-pix-7q4m2k': 'pedidos',
   'multipistas-k8r3vd': 'multipistas',
-  'app-vitalicio-r7m4xq': 'app',
+  // 'app-vitalicio-r7m4xq' (o link do app) foi SUSPENSO em 01/12/2026: era o link repassado pelo clone.
+  // Quem abre esse link cai na tela "Agora o acesso é com login".
 }
