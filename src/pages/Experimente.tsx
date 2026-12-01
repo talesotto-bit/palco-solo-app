@@ -25,7 +25,7 @@ import { useNavigate } from 'react-router-dom'
 import { useTrial } from '@/lib/trial'
 import { useUnlocks } from '@/lib/unlocks'
 
-const CHECKOUT = 'https://pay.cakto.com.br/ygt9oqx_1225675'
+const CHECKOUT = 'https://lastlink.com/p/CFF251501'
 const EMBEDDED = typeof window !== 'undefined' && window.self !== window.top
 
 const isGuide = (s: Stem) => { const t = `${s.id} ${s.label}`.toLowerCase(); return /(voz|guia|vocal|voice)/.test(t) && !/(back|coro|choir|backing)/.test(t) }

@@ -14,6 +14,7 @@ import ShowEditor from '@/pages/ShowEditor'
 import Settings from '@/pages/Settings'
 import NotFound from '@/pages/NotFound'
 import { ErrorBoundary } from '@/components/ErrorBoundary'
+import { AccessGate } from '@/components/AccessGate'
 
 // telas raras ficam fora do pacote principal (app abre mais rápido no celular)
 const Admin = lazy(() => import('@/pages/Admin'))
@@ -26,6 +27,7 @@ const Importar = lazy(() => import('@/pages/Importar'))
 const Ferramentas = lazy(() => import('@/pages/Ferramentas'))
 const Ajuda = lazy(() => import('@/pages/Ajuda'))
 const SharedShow = lazy(() => import('@/pages/SharedShow'))
+const Entrar = lazy(() => import('@/pages/Entrar'))
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -40,7 +42,8 @@ export default function App() {
         <BrowserRouter>
           <Routes>
             {/* Public routes */}
-            <Route path="/login" element={<Navigate to="/app/library" replace />} />
+            <Route path="/login" element={<Navigate to="/entrar" replace />} />
+            <Route path="/entrar" element={<Suspense fallback={null}><Entrar /></Suspense>} />
             <Route path="/demo" element={<ErrorBoundary><Suspense fallback={null}><Demo /></Suspense></ErrorBoundary>} />
             {/* "teste grátis" dos botões da página de vendas: app completo em modo teste */}
             <Route path="/trial" element={<Navigate to="/experimente" replace />} />
@@ -54,13 +57,13 @@ export default function App() {
             {/* Performance — fullscreen, outside AppLayout */}
             <Route
               path="/app/performance"
-              element={<ErrorBoundary><Performance /></ErrorBoundary>}
+              element={<AccessGate><ErrorBoundary><Performance /></ErrorBoundary></AccessGate>}
             />
 
             {/* App routes */}
             <Route
               path="/app"
-              element={<ErrorBoundary><AppLayout /></ErrorBoundary>}
+              element={<AccessGate><ErrorBoundary><AppLayout /></ErrorBoundary></AccessGate>}
             >
               <Route index element={<Navigate to="library" replace />} />
               <Route path="library" element={<Library />} />

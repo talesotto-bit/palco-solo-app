@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, QrCode, Share2, Copy, Maximize, ExternalLink, Check, Wallet, MessageCircle, ListMusic, Sparkles, Heart, Instagram, Image as ImageIcon, Printer, Smartphone, Loader2, BadgeCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { useUnlocks, CHECKOUT, PRICE } from '@/lib/unlocks'
+import { checkAccess } from '@/lib/access'
 import { usePedidosStore } from '@/store/pedidosStore'
 import { useShowsStore } from '@/store/showsStore'
 import { useFavoritesStore } from '@/store/favoritesStore'
@@ -54,14 +55,13 @@ function Label({ text, hint, children }: { text: string; hint?: string; children
 export default function Pedidos() {
   const navigate = useNavigate()
   const unlocked = useUnlocks(s => s.features.includes('pedidos'))
-  const activate = useUnlocks(s => s.activate)
   const { profile, link, setProfile, setLink } = usePedidosStore()
   const theme = profile.theme
   const ig = profile.instagram || ''
   const shows = useShowsStore(s => s.shows)
   const favIds = useFavoritesStore(s => s.ids)
   const { byId } = useAllTracks()
-  const [code, setCode] = useState('')
+  const [checking, setChecking] = useState(false)
   const [stage, setStage] = useState(false)
   const [art, setArt] = useState<ArtKind | null>(null)
   const firstLink = useRef(!link)
@@ -165,17 +165,20 @@ export default function Pedidos() {
             </div>
             <button onClick={() => { if (CHECKOUT.pedidos) window.open(CHECKOUT.pedidos, '_blank'); else toast('Disponível em breve. Fale com o suporte.') }}
               className="mt-5 w-full h-14 rounded-full bg-gradient-to-r from-[#22c55e] to-[#14b8a6] text-black text-lg font-black shadow-[0_12px_40px_rgba(34,197,94,.35)] active:scale-[0.98] transition-transform">Quero ganhar gorjeta no Pix · {PRICE.pedidos}</button>
-            <form className="mt-4 rounded-2xl bg-white/[0.04] p-4" onSubmit={e => {
-              e.preventDefault()
-              const raw = code.trim().split('/').pop() || ''
-              if (activate(raw)) { confetti(); toast.success('Ativado! Vamos montar seu QR 🎉') } else toast.error('Código não reconhecido. Confira o e-mail da compra.')
-            }}>
+            <div className="mt-4 rounded-2xl bg-white/[0.04] p-4">
               <p className="font-semibold text-sm">Já comprei</p>
-              <div className="mt-2 flex gap-2">
-                <input value={code} onChange={e => setCode(e.target.value)} placeholder="Cole o código do e-mail" className={cn(inputCls, 'flex-1')} />
-                <button type="submit" className="h-12 px-4 rounded-xl bg-white text-black font-bold">Ativar</button>
-              </div>
-            </form>
+              <p className="mt-1 text-xs text-white/55">A compra é liberada no e-mail com que você entrou no app. Se acabou de pagar, toque para conferir.</p>
+              <button disabled={checking} onClick={async () => {
+                setChecking(true)
+                const r = await checkAccess()
+                setChecking(false)
+                if (useUnlocks.getState().has('pedidos')) { confetti(); toast.success('Liberado! Vamos montar seu QR 🎉') }
+                else if (r === 'offline') toast.error('Sem internet. Conecte e tente de novo.')
+                else toast.error('Ainda não aparece essa compra no seu e-mail. Se pagou com outro e-mail, fale com o suporte.')
+              }} className="mt-3 w-full h-12 rounded-xl bg-white text-black font-bold flex items-center justify-center gap-2 disabled:opacity-60">
+                {checking && <Loader2 className="h-5 w-5 animate-spin" />} Conferir minha compra
+              </button>
+            </div>
           </div>
           <div className="hidden md:flex flex-col items-center">
             <p className="mb-3 text-xs font-bold uppercase tracking-widest text-white/50 flex items-center gap-1.5"><Smartphone className="h-4 w-4" /> Toque e teste: é isso que o público vê</p>

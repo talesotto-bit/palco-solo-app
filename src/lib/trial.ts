@@ -9,7 +9,7 @@ import { persist } from 'zustand/middleware'
 import { useUnlocks } from './unlocks'
 import type { Track } from '@/types/track'
 
-export const APP_CHECKOUT = 'https://pay.cakto.com.br/ygt9oqx_1225675'
+export const APP_CHECKOUT = 'https://lastlink.com/p/CFF251501'
 
 /** As 4 músicas liberadas no teste (mesmas do experimente.json) */
 export const DEMO_IDS = new Set([

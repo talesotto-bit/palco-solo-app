@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { Headphones, Repeat, Timer, HardDrive, Sparkles, Trash2, Info, Wallet, Download, UploadCloud, LifeBuoy, Mic2, Volume2 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Headphones, Repeat, Timer, HardDrive, Sparkles, Trash2, Info, Wallet, Download, UploadCloud, LifeBuoy, Mic2, Volume2, UserRound, LogOut } from 'lucide-react'
+import { useAccess, logout } from '@/lib/access'
 import { toast } from 'sonner'
 import { Switch } from '@/components/ui/switch'
 import { InstallCard } from '@/components/InstallApp'
@@ -35,6 +37,8 @@ export default function Settings() {
   const setAutoKey = usePrefsStore(s => s.setAutoKey)
   const togglePrecount = usePlayerStore(s => s.togglePrecount)
   const [stats, setStats] = useState(offlineStats)
+  const accessEmail = useAccess(s => s.email)
+  const navigate = useNavigate()
   const mb = (b: number) => (b / 1e6 >= 1000 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.round(b / 1e6)} MB`)
 
   return (
@@ -43,6 +47,20 @@ export default function Settings() {
         <h1 className="text-2xl font-bold">Configurações</h1>
         <p className="text-sm text-[#9a9a9a] mt-1">Tudo fica salvo neste aparelho.</p>
       </div>
+
+      {accessEmail && (
+        <section className="space-y-2">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8a8a8a]">Sua conta</h2>
+          <div className="rounded-2xl bg-white/[0.05]">
+            <Row icon={UserRound} title={accessEmail} desc="Use este e-mail e a sua senha para entrar em outro aparelho (até 3).">
+              <button onClick={async () => { await logout(); navigate('/entrar', { replace: true }) }}
+                className="h-9 px-3 rounded-full bg-white/[0.08] text-sm font-semibold flex items-center gap-1.5 shrink-0">
+                <LogOut className="h-4 w-4" /> Sair
+              </button>
+            </Row>
+          </div>
+        </section>
+      )}
 
       <section className="space-y-2">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8a8a8a]">Sua voz</h2>
