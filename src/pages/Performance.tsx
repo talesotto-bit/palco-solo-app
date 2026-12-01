@@ -495,7 +495,7 @@ export default function Performance() {
           <FxChip on={settings.lights} onClick={() => settings.set({ lights: !settings.lights })} icon={Lightbulb} label="Luzes" />
           <FxChip onClick={() => void playApplause()} icon={Hand} label="👏 Aplausos" />
           <FxChip on={settings.applause} onClick={() => settings.set({ applause: !settings.applause })} icon={Hand} label={settings.applause ? 'Plateia: ligada' : 'Plateia (ensaio)'} />
-          <Chip on={false} onClick={() => { if (pedidosOn && pedidosLink) setQr(true); else navigate('/app/pedidos') }} icon={QrCode} label="QR Pedidos" />
+          {pedidosOn && <Chip on={false} onClick={() => { if (pedidosLink) setQr(true); else navigate('/app/pedidos') }} icon={QrCode} label="QR Pedidos" />}
         </div>
       </div>
 

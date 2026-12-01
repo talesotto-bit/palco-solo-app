@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Headphones, Repeat, Timer, HardDrive, Sparkles, Trash2, Info, Wallet, Download, UploadCloud, LifeBuoy, Mic2, Volume2, UserRound, LogOut } from 'lucide-react'
 import { useAccess, logout } from '@/lib/access'
+import { useUnlocks } from '@/lib/unlocks'
 import { toast } from 'sonner'
 import { Switch } from '@/components/ui/switch'
 import { InstallCard } from '@/components/InstallApp'
@@ -38,6 +39,7 @@ export default function Settings() {
   const togglePrecount = usePlayerStore(s => s.togglePrecount)
   const [stats, setStats] = useState(offlineStats)
   const accessEmail = useAccess(s => s.email)
+  const hasPedidos = useUnlocks(s => s.features.includes('pedidos'))
   const navigate = useNavigate()
   const mb = (b: number) => (b / 1e6 >= 1000 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.round(b / 1e6)} MB`)
 
@@ -151,12 +153,12 @@ O que está neste aparelho será substituído.`)) restoreBackup(b)
         </div>
       </section>
 
-      <section className="space-y-2">
+      {hasPedidos && <section className="space-y-2">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8a8a8a]">Recursos extras</h2>
         <a href="/app/pedidos" className="block rounded-2xl bg-white/[0.05]">
           <Row icon={Wallet} title="Pedidos e Gorjeta via Pix" desc="QR code para o público pedir música e mandar gorjeta no seu Pix" />
         </a>
-      </section>
+      </section>}
 
       <section className="space-y-2">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8a8a8a]">App no celular</h2>

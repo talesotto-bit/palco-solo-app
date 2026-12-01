@@ -6,6 +6,7 @@ import { useShowsStore, songFromTrack, type Show } from '@/store/showsStore'
 import { useAllTracks } from '@/hooks/useAllTracks'
 import { Sheet } from '@/components/ui/sheet'
 import { useInTrial, showFitsTrial } from '@/lib/trial'
+import { useUnlocks } from '@/lib/unlocks'
 import { formatDuration } from '@/lib/showUtils'
 
 export interface Repertorio { id: string; name: string; desc: string; style: string; icon: string; trackIds: string[]; moments?: string[] | null }
@@ -18,6 +19,7 @@ export function loadRepertorios(): Promise<Repertorio[]> {
 
 export default function Shows() {
   const navigate = useNavigate()
+  const hasPedidos = useUnlocks(s => s.features.includes('pedidos'))
   const shows = useShowsStore(s => s.shows)
   const createShow = useShowsStore(s => s.createShow)
   const duplicateShow = useShowsStore(s => s.duplicateShow)
@@ -67,11 +69,11 @@ export default function Shows() {
         </button>
       </div>
 
-      <button onClick={() => navigate('/app/pedidos')} className="mt-4 w-full flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[hsl(var(--primary))]/20 to-white/[0.03] px-4 py-3 text-left active:opacity-80">
+      {hasPedidos && <button onClick={() => navigate('/app/pedidos')} className="mt-4 w-full flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[hsl(var(--primary))]/20 to-white/[0.03] px-4 py-3 text-left active:opacity-80">
         <span className="text-2xl">💸</span>
         <span className="flex-1 min-w-0"><span className="block font-bold">Pedidos e Gorjeta via Pix</span><span className="block text-xs text-[#b5b5b5]">QR code na mesa: o público pede música e manda gorjeta no seu Pix</span></span>
         <ChevronRight className="h-5 w-5 text-[#9a9a9a]" />
-      </button>
+      </button>}
 
       {sorted.length === 0 && (
         <div className="mt-6 rounded-2xl bg-gradient-to-br from-[hsl(var(--primary))]/20 to-white/[0.03] p-5">

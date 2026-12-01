@@ -13,6 +13,7 @@ import type { Track } from '@/types/track'
 import { HomeHero } from './HomeHero'
 import { useInTrial, showFitsTrial } from '@/lib/trial'
 import { tap } from '@/lib/haptics'
+import { useUnlocks } from '@/lib/unlocks'
 
 interface Props {
   tracks: Track[]
@@ -72,6 +73,8 @@ export function HomeSections({ tracks, byId, onSeeGenre, onSeeAll }: Props) {
     navigate(`/app/shows/${id}`)
   }
 
+  // Pedidos via Pix saiu da venda (01/12/2026): só aparece para quem já comprou
+  const hasPedidos = useUnlocks(s => s.features.includes('pedidos'))
   return (
     <div className="pb-6 stagger">
       <HomeHero tracks={tracks} byId={byId} />
@@ -82,7 +85,7 @@ export function HomeSections({ tracks, byId, onSeeGenre, onSeeAll }: Props) {
           ['Afinador', '🎸', '/app/ferramentas?t=afinador'],
           ['Metrônomo', '⏱️', '/app/ferramentas?t=metronomo'],
           ['Meus VS', '📥', '/app/importar'],
-          ['Pedidos Pix', '💸', '/app/pedidos'],
+          ...(hasPedidos ? [['Pedidos Pix', '💸', '/app/pedidos'] as const] : [['Shows', '🎤', '/app/shows'] as const]),
         ] as const).map(([label, emoji, to]) => (
           <button key={label} onClick={() => { tap(); navigate(to) }} className="group rounded-2xl bg-white/[0.06] border border-white/[0.06] py-3 flex flex-col items-center gap-1 active:scale-95 active:bg-white/10 transition-all">
             <span className="text-2xl leading-none transition-transform group-active:scale-125">{emoji}</span>
@@ -131,11 +134,11 @@ export function HomeSections({ tracks, byId, onSeeGenre, onSeeAll }: Props) {
         ))}
       </Row>
 
-      <button onClick={() => navigate('/app/pedidos')} className="mt-6 w-full flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[#1f4a35] to-[#1a1a1a] px-4 py-4 text-left active:opacity-80">
+      {hasPedidos && <button onClick={() => navigate('/app/pedidos')} className="mt-6 w-full flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[#1f4a35] to-[#1a1a1a] px-4 py-4 text-left active:opacity-80">
         <span className="text-3xl">💸</span>
         <span className="flex-1 min-w-0"><span className="block font-bold text-[16px]">Ganhe gorjeta via Pix nos shows</span><span className="block text-xs text-white/60">QR code na mesa: o público pede música e paga direto no seu Pix</span></span>
         <ChevronRight className="h-5 w-5 text-white/50" />
-      </button>
+      </button>}
 
       {reps.length > 0 && (
         <Row title="Repertórios prontos" action={{ label: 'Ver todos', onClick: () => navigate('/app/shows') }}>

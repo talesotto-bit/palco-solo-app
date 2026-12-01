@@ -10,7 +10,7 @@ export type Feature = 'pedidos' | 'multipistas' | 'app'
 
 /** Página de compra de cada recurso (para quem ainda não tem) */
 export const CHECKOUT: Record<Feature, string> = {
-  pedidos: 'https://pay.cakto.com.br/mjhxvqz_1239757', // Cakto: "Pedidos e Gorjeta via Pix"
+  pedidos: '', // saiu da venda em 01/12/2026 (era Cakto: https://pay.cakto.com.br/mjhxvqz_1239757); só quem já comprou usa
   multipistas: 'https://lastlink.com/p/CD50F5B5D', // Lastlink: "Pacote Multipistas" (desde 01/12/2026)
   app: 'https://lastlink.com/p/CFF251501', // Lastlink: Power Tom (oferta principal)
 }

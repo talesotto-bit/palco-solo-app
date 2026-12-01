@@ -183,7 +183,8 @@ async function webhook(req: VercelRequest, res: VercelResponse) {
   const ok = CHAVE_WEBHOOK && recebida.length === CHAVE_WEBHOOK.length
     && timingSafeEqual(Buffer.from(recebida), Buffer.from(CHAVE_WEBHOOK))
   if (!ok) return res.status(401).json({ erro: 'chave inválida' })
-  if (req.method !== 'POST') return res.status(405).end()
+  // as plataformas conferem o endereço com GET/HEAD antes de salvar ou no botão "testar": responde que está vivo
+  if (req.method !== 'POST') return res.status(200).json({ ok: true, ping: true })
 
   const gw = texto(req.query.gw)
   const corpo = req.body

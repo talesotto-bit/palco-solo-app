@@ -3,7 +3,7 @@
  * Quem ainda não comprou vê a oferta com uma demonstração interativa.
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { ArrowLeft, QrCode, Share2, Copy, Maximize, ExternalLink, Check, Wallet, MessageCircle, ListMusic, Sparkles, Heart, Instagram, Image as ImageIcon, Printer, Smartphone, Loader2, BadgeCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { useUnlocks, CHECKOUT, PRICE } from '@/lib/unlocks'
@@ -52,7 +52,13 @@ function Label({ text, hint, children }: { text: string; hint?: string; children
   )
 }
 
+/** Pedidos via Pix saiu da venda em 01/12/2026: a tela só abre para quem já comprou */
 export default function Pedidos() {
+  const owned = useUnlocks(s => s.features.includes('pedidos'))
+  return owned ? <PedidosPage /> : <Navigate to="/app/library" replace />
+}
+
+function PedidosPage() {
   const navigate = useNavigate()
   const unlocked = useUnlocks(s => s.features.includes('pedidos'))
   const { profile, link, setProfile, setLink } = usePedidosStore()
