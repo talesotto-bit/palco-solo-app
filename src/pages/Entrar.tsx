@@ -58,6 +58,18 @@ export default function Entrar() {
           <p className="mt-1.5 text-sm text-white/65">{t.desc}</p>
         </div>
 
+        {mode === 'entrar' && (
+          <div className="mt-5 rounded-2xl border border-[hsl(var(--primary))]/40 bg-[hsl(var(--primary))]/10 p-4">
+            <p className="text-sm font-bold">Já comprou e é a sua primeira vez aqui?</p>
+            <p className="mt-1 text-[13px] leading-snug text-white/70">
+              O Power Tom agora tem login, para proteger a sua compra. Crie a sua senha com o e-mail da compra:
+              leva 1 minuto e o seu acesso continua o mesmo.
+            </p>
+            <button type="button" onClick={() => go('criar')}
+              className="mt-3 w-full h-11 rounded-full bg-[hsl(var(--primary))] text-black font-bold">Criar minha senha</button>
+          </div>
+        )}
+
         <form onSubmit={submit} className="mt-6 space-y-3">
           <label className="relative block">
             <Mail className="absolute left-3.5 top-3.5 h-5 w-5 text-white/40" />
@@ -98,10 +110,7 @@ export default function Entrar() {
 
         <div className="mt-5 space-y-2 text-center text-sm">
           {mode === 'entrar' ? (
-            <>
-              <button onClick={() => go('criar')} className="block w-full h-11 rounded-full bg-white/[0.07] font-semibold">Primeiro acesso? Criar minha senha</button>
-              <button onClick={() => go('esqueci')} className="text-white/60 underline underline-offset-4">Esqueci a senha</button>
-            </>
+            <button onClick={() => go('esqueci')} className="text-white/60 underline underline-offset-4">Esqueci a senha</button>
           ) : (
             <button onClick={() => go('entrar')} className="text-white/60 underline underline-offset-4">Já tenho senha: entrar</button>
           )}
@@ -111,6 +120,7 @@ export default function Entrar() {
           Não lembra o e-mail da compra? Procure "Power Tom" na sua caixa de entrada (e no spam).
           {SUPPORT_WHATSAPP && <> Ou <a className="underline" target="_blank" rel="noopener noreferrer"
             href={`https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent('Olá! Preciso de ajuda para entrar no app Power Tom.')}`}>fale com o suporte</a>.</>}
+          {' '}Suporte por e-mail: <a className="underline" href="mailto:suporte@powertombrasil.com">suporte@powertombrasil.com</a>
         </p>
       </div>
     </div>
